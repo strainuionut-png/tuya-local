@@ -1,0 +1,91 @@
+name: Turbionaire Epi 12 WiFi Dehumidifier
+products:
+  - id: turbionaire_epi12
+    manufacturer: Turbionaire
+    model: Epi 12 WiFi
+entities:
+  - entity: humidifier
+    class: dehumidifier
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+      - id: 2
+        type: integer
+        name: humidity
+        range:
+          min: 30
+          max: 80
+        mapping:
+          - step: 5
+      - id: 5
+        type: string
+        name: mode
+        mapping:
+          - dps_val: Auto
+            value: auto
+          - dps_val: Continuous
+            value: boost
+          - dps_val: Dry
+            value: eco
+          - dps_val: Sleep
+            value: sleep
+      - id: 6
+        type: integer
+        name: current_humidity
+  - entity: fan
+    name: Ventilator
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+      - id: 4
+        type: string
+        name: speed
+        mapping:
+          - dps_val: low
+            value: 50
+          - dps_val: high
+            value: 100
+  - entity: switch
+    name: Ionizator
+    icon: "mdi:atom-variant"
+    dps:
+      - id: 10
+        type: boolean
+        name: switch
+  - entity: lock
+    name: Child lock
+    category: config
+    dps:
+      - id: 16
+        type: boolean
+        name: lock
+  - entity: sensor
+    name: Temperatura
+    class: temperature
+    dps:
+      - id: 7
+        type: integer
+        name: sensor
+        unit: C
+  - entity: sensor
+    name: Umiditate
+    class: humidity
+    dps:
+      - id: 6
+        type: integer
+        name: sensor
+        unit: "%"
+  - entity: binary_sensor
+    name: Rezervor plin
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 19
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
